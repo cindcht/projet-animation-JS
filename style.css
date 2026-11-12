@@ -1,0 +1,30 @@
+header {
+    margin-bottom: 50px;
+}
+
+
+main {
+    background-image: url("images/fond-violet.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+#carousel img {
+    width: 400px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+#carousel button {
+    padding: 10px 20px;
+    cursor: pointer;
+}
