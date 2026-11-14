@@ -24,7 +24,7 @@ const legende = document.createElement("figcaption");
 const btnSuivant = document.createElement("button");
 const texteChoisissez = document.createElement("span");
 
-// Création de la ligne des boutons pour les aligner
+// Création du container des boutons pour les aligner
 const alignButton = document.createElement("div");
 
 alignButton.style.display = "flex";
@@ -42,19 +42,21 @@ legende.style.fontSize = "20px";
 images.style.width = "200px";
 images.style.height = "200px";
 
-// Organisation des éléments
+// Organisation des éléments dans le container carousel
 containerCarousel.appendChild(alignButton);
 containerCarousel.appendChild(figure);
-
-alignButton.appendChild(btnPrecedent);
-alignButton.appendChild(texteChoisissez);
-alignButton.appendChild(btnSuivant);
 
 figure.appendChild(images);
 figure.appendChild(legende);
 
 figure.style.margin = "0";
 figure.style.textAlign = "center";
+
+alignButton.appendChild(btnPrecedent);
+alignButton.appendChild(texteChoisissez);
+alignButton.appendChild(btnSuivant);
+
+containerCarousel.appendChild(alignButton);
 
 // Texte entre les boutons
 texteChoisissez.textContent = "choisissez";
@@ -191,3 +193,5 @@ images.addEventListener("mouseleave", () => {
         btn.style.transform = "scale(1)";
     });
 });
+
+
