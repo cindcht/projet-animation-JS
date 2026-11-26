@@ -1,4 +1,3 @@
-
 // Création du carousel et emplacement HTML
 
 // Tableau des photos
@@ -109,7 +108,7 @@ btnPrecedent.addEventListener("click", () => {
 });
 
 const footer = document.querySelector('#footer');
-footer.textContent = 'Cindy DAUCHART - Porjet animation Javascript';
+footer.textContent = 'Cindy DAUCHART - Projet animation Javascript';
 footer.style.color = "#d69adf";
 footer.style.textAlign = "center";
 footer.style.fontSize = "20px";
@@ -195,3 +194,60 @@ images.addEventListener("mouseleave", () => {
 });
 
 
+
+// ANIMATION CERCLE VIOLET AVEC REQUESTANIMATIONFRAME
+
+// Création du cercle
+const cercle = document.createElement("div");
+document.body.appendChild(cercle);
+
+// Style du cercle
+Object.assign(cercle.style, {
+    position: "fixed",
+    width: "45px",
+    height: "45px",
+    backgroundColor: "rgb(172, 116, 180)",
+    borderRadius: "50%",
+    opacity: "0.3",
+    pointerEvents: "none",
+    zIndex: "5",
+    boxShadow: "0 0 20px #d69adf"
+});
+
+// Position de départ aléatoire
+let x = Math.random() * (window.innerWidth - 45);
+let y = Math.random() * (window.innerHeight - 45);
+
+// Destination aléatoire
+let cibleX = Math.random() * (window.innerWidth - 45);
+let cibleY = Math.random() * (window.innerHeight - 45);
+
+// Déplacement du cercle
+function animerCercle() {
+
+    // Calcul de la distance vers la destination
+    const distanceX = cibleX - x;
+    const distanceY = cibleY - y;
+
+    // Déplacement progressif et fluide
+    x += distanceX * 0.010;
+    y += distanceY * 0.010;
+
+    // Application de la position
+    cercle.style.left = x + "px";
+    cercle.style.top = y + "px";
+
+    // Si le cercle arrive près de sa destination
+    if (Math.abs(distanceX) < 1 && Math.abs(distanceY) < 1) {
+
+        // Nouvelle destination aléatoire
+        cibleX = Math.random() * (window.innerWidth - 45);
+        cibleY = Math.random() * (window.innerHeight - 45);
+    }
+
+    // Relancer l'animation
+    requestAnimationFrame(animerCercle);
+}
+
+// Lancement de l'animation
+animerCercle();
