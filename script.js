@@ -251,3 +251,173 @@ function animerCercle() {
 
 // Lancement de l'animation
 animerCercle();
+
+
+
+const cercle2 = document.createElement("div");
+document.body.appendChild(cercle2);
+
+// Style du cercle
+
+Object.assign(cercle2.style, {
+    position: "fixed",
+    width: "45px",
+    height: "45px",
+    backgroundColor: "rgb(172, 116, 180)",
+    borderRadius: "50%",
+    opacity: "0.3",
+    pointerEvents: "none",
+    zIndex: "5",
+    boxShadow: "0 0 20px #d69adf"
+});
+
+// Position de départ aléatoire
+let x2 = Math.random() * (window.innerWidth - 45);
+let y2 = Math.random() * (window.innerHeight - 45);
+
+// Destination aléatoire
+let cible2X = Math.random() * (window.innerWidth - 45);
+let cible2Y = Math.random() * (window.innerHeight - 45);
+
+// Déplacement du cercle
+function animerCercle2() {
+
+    // Calcul de la distance vers la destination
+    const distance2X = cible2X - x2;
+    const distance2Y = cible2Y - y2;
+
+    // Déplacement progressif et fluide
+    x2 += distance2X * 0.010;
+    y2 += distance2Y * 0.010;
+
+    // Application de la position
+    cercle2.style.left = x2 + "px";
+    cercle2.style.top = y2 + "px";
+
+    // Si le cercle arrive près de sa destination
+    if (Math.abs(distance2X) < 1 && Math.abs(distance2Y) < 1) {
+
+        // Nouvelle destination aléatoire
+        cible2X = Math.random() * (window.innerWidth - 45);
+        cible2Y = Math.random() * (window.innerHeight - 45);
+    }
+
+    // Relancer l'animation
+    requestAnimationFrame(animerCercle2);
+}
+
+// Lancement de l'animation
+animerCercle2();
+
+
+
+const cercle3 = document.createElement("div");
+document.body.appendChild(cercle3);
+
+// Style du cercle
+
+Object.assign(cercle3.style, {
+    position: "fixed",
+    width: "45px",
+    height: "45px",
+    backgroundColor: "rgb(172, 116, 180)",
+    borderRadius: "50%",
+    opacity: "0.3",
+    pointerEvents: "none",
+    zIndex: "5",
+    boxShadow: "0 0 20px #d69adf"
+});
+
+// Position de départ aléatoire
+let x3 = Math.random() * (window.innerWidth - 45);
+let y3 = Math.random() * (window.innerHeight - 45);
+
+// Destination aléatoire
+let cible3X = Math.random() * (window.innerWidth - 45);
+let cible3Y = Math.random() * (window.innerHeight - 45);
+
+// Déplacement du cercle
+function animerCercle3() {
+
+    // Calcul de la distance vers la destination
+    const distance3X = cible3X - x3;
+    const distance3Y = cible3Y - y3;
+
+    // Déplacement progressif et fluide
+    x3 += distance3X * 0.010;
+    y3 += distance3Y * 0.010;
+
+    // Application de la position
+    cercle3.style.left = x3 + "px";
+    cercle3.style.top = y3 + "px";
+
+    // Si le cercle arrive près de sa destination
+    if (Math.abs(distance3X) < 1 && Math.abs(distance3Y) < 1) {
+
+        // Nouvelle destination aléatoire
+        cible3X = Math.random() * (window.innerWidth - 45);
+        cible3Y = Math.random() * (window.innerHeight - 45);
+    }
+
+    // Relancer l'animation
+    requestAnimationFrame(animerCercle3);
+}
+
+// Lancement de l'animation
+animerCercle3();
+
+
+const cercle4 = document.createElement("div");
+document.body.appendChild(cercle4);
+
+// Style du cercle
+
+Object.assign(cercle4.style, {
+    position: "fixed",
+    width: "45px",
+    height: "45px",
+    backgroundColor: "rgb(172, 116, 180)",
+    borderRadius: "50%",
+    opacity: "0.3",
+    pointerEvents: "none",
+    zIndex: "5",
+    boxShadow: "0 0 20px #d69adf"
+});
+
+// Position de départ aléatoire
+let x4 = Math.random() * (window.innerWidth - 45);
+let y4 = Math.random() * (window.innerHeight - 45);
+
+// Destination aléatoire
+let cible4X = Math.random() * (window.innerWidth - 45);
+let cible4Y = Math.random() * (window.innerHeight - 45);
+
+// Déplacement du cercle
+function animerCercle4() {
+
+    // Calcul de la distance vers la destination
+    const distance4X = cible4X - x4;
+    const distance4Y = cible4Y - y4;
+
+    // Déplacement progressif et fluide
+    x4 += distance4X * 0.010;
+    y4 += distance4Y * 0.010;
+
+    // Application de la position
+    cercle4.style.left = x4 + "px";
+    cercle4.style.top = y4 + "px";
+
+    // Si le cercle arrive près de sa destination
+    if (Math.abs(distance4X) < 1 && Math.abs(distance4Y) < 1) {
+
+        // Nouvelle destination aléatoire
+        cible4X = Math.random() * (window.innerWidth - 45);
+        cible4Y = Math.random() * (window.innerHeight - 45);
+    }
+
+    // Relancer l'animation
+    requestAnimationFrame(animerCercle4);
+}
+
+// Lancement de l'animation
+animerCercle4();
