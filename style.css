@@ -28,8 +28,3 @@ main {
     padding: 10px 20px;
     cursor: pointer;
 }
-
-body {
-    position: relative;
-    overflow-x: hidden;
-}

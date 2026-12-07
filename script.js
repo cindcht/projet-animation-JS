@@ -273,6 +273,30 @@ Object.assign(tableauMangas.style, {
 containerCarousel.appendChild(btnTousLesMangas);
 document.body.appendChild(tableauMangas);
 
+// ANIMATION LERP DU TABLEAU
+
+let posX = -window.innerWidth;
+const cibleX = 0;
+
+function lerp(depart, arrivee, facteur) {
+    return depart + (arrivee - depart) * facteur;
+}
+
+function animerLerp() {
+    posX = lerp(posX, cibleX, 0.1);
+
+    tableauMangas.style.transform = `translateX(${posX}px)`;
+
+    if (Math.abs(cibleX - posX) > 0.1) {
+        requestAnimationFrame(animerLerp);
+    } else {
+        posX = cibleX;
+        tableauMangas.style.transform = `translateX(${posX}px)`;
+    }
+}
+
+// BOUTON AFFICHER / FERMER
+
 btnTousLesMangas.addEventListener("click", () => {
 
     if (tableauMangas.style.display !== "grid") {
@@ -304,9 +328,17 @@ btnTousLesMangas.addEventListener("click", () => {
             tableauMangas.appendChild(carte);
         });
 
+        // Départ à gauche de l'écran
+        posX = -window.innerWidth;
+        tableauMangas.style.transform = `translateX(${posX}px)`;
+
+        // Lancement de l'animation Lerp
+        animerLerp();
+
     } else {
 
         tableauMangas.style.display = "none";
+        tableauMangas.style.transform = "translateX(0px)";
         btnTousLesMangas.textContent = "Afficher tous les mangas";
 
     }
