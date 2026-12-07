@@ -7,14 +7,18 @@ const photos = [
     "images/naruto.jpg",
     "images/one-piece.jpg",
     "images/spyxfamily.jpg",
-    "images/witchhat.jpg"
+    "images/witchhat.jpg",
+    "images/tokyorevengers.jpg",
+    "images/silentwitch.jpg"
 ];
 
 const legendes = [
     "Naruto – Un ninja qui rêve de devenir Hokage.",
     "One Piece – L'aventure de Luffy et son équipage.",
     "Spy x Family – L'histoire d'une famille fictive.",
-    "Witch Hat Atelier – L'histoire d'une jeune sorcière."
+    "Witch Hat Atelier – L'histoire d'une jeune sorcière.",
+    "Tokyo Revengers – L'histoire d'une bande de jeunes en difficulté.",
+    "Silent Witch – L'histoire d'une jeune sorcière silencieuse."
 ];
 
 const containerCarousel = document.querySelector("#carousel");
@@ -26,6 +30,7 @@ const legende = document.createElement("figcaption");
 const btnSuivant = document.createElement("button");
 const texteChoisissez = document.createElement("span");
 const alignButton = document.createElement("div");
+
 
 alignButton.style.display = "flex";
 alignButton.style.alignItems = "center";
@@ -39,7 +44,7 @@ legende.textContent = legendes[i];
 legende.style.color = "#d69adf";
 legende.style.fontSize = "20px";
 images.style.width = "200px";
-images.style.height = "200px";
+images.style.height = "300px";
 
 containerCarousel.appendChild(figure);
 containerCarousel.appendChild(alignButton);
@@ -184,6 +189,7 @@ images.addEventListener("mouseleave", () => {
     });
 });
 
+
 // ANIMATION CERCLES DANS LE BG
 
 function creerCercle() {
@@ -197,7 +203,7 @@ function creerCercle() {
         height: "45px",
         backgroundColor: "rgb(172, 116, 180)",
         borderRadius: "50%",
-        opacity: "0.3",
+        opacity: "0.2",
         pointerEvents: "none",
         zIndex: "5",
         boxShadow: "0 0 20px #d69adf"
@@ -210,7 +216,7 @@ function creerCercle() {
     cercle.style.left = x + "px";
     cercle.style.top = y + "px";
 
-    function nouvelleDestination() {
+    function nouvelEmplacement() {
         const cibleX = Math.random() * (window.innerWidth - 45);
         const cibleY = Math.random() * (window.innerHeight - 45);
 
@@ -222,18 +228,87 @@ function creerCercle() {
             },
             {
                 type: "spring",
-                stiffness: 15,
-                damping: 20
+                stiffness: 100,
+                damping: 50
             }
         ).finished.then(() => {
-            nouvelleDestination();
+            nouvelEmplacement();
         }).catch(() => { });
     }
 
-    nouvelleDestination();
+    nouvelEmplacement();
 }
 
-// Création des 4 cercles
-for (let i = 0; i < 4; i++) {
+// Création des 8 cercles
+for (let i = 0; i < 6; i++) {
     creerCercle();
 }
+
+// AFFICHER TOUS LES MANGAS
+
+const btnTousLesMangas = document.createElement("button");
+btnTousLesMangas.textContent = "Afficher tous les mangas";
+
+const tableauMangas = document.createElement("div");
+
+Object.assign(btnTousLesMangas.style, {
+    color: "#d69adf",
+    backgroundColor: "transparent",
+    border: "2px solid #d69adf",
+    borderRadius: "8px",
+    padding: "10px 20px",
+    fontSize: "18px",
+    cursor: "pointer",
+    margin: "20px"
+});
+
+Object.assign(tableauMangas.style, {
+    display: "none",
+    gridTemplateColumns: "repeat(3, 1fr)",
+    gap: "20px",
+    justifyContent: "center",
+    margin: "30px"
+});
+
+containerCarousel.appendChild(btnTousLesMangas);
+document.body.appendChild(tableauMangas);
+
+btnTousLesMangas.addEventListener("click", () => {
+
+    if (tableauMangas.style.display !== "grid") {
+
+        tableauMangas.style.display = "grid";
+        btnTousLesMangas.textContent = "Fermer tous les mangas";
+
+        tableauMangas.innerHTML = "";
+
+        photos.forEach((photo, i) => {
+
+            const carte = document.createElement("figure");
+            const img = document.createElement("img");
+            const texte = document.createElement("figcaption");
+
+            img.src = photo;
+            img.style.width = "200px";
+            img.style.height = "300px";
+            img.style.objectFit = "cover";
+            img.style.borderRadius = "10px";
+
+            texte.textContent = legendes[i];
+            texte.style.color = "#d69adf";
+            texte.style.textAlign = "center";
+
+            carte.appendChild(img);
+            carte.appendChild(texte);
+
+            tableauMangas.appendChild(carte);
+        });
+
+    } else {
+
+        tableauMangas.style.display = "none";
+        btnTousLesMangas.textContent = "Afficher tous les mangas";
+
+    }
+
+});
