@@ -1,5 +1,6 @@
 // PARTIE 3
 
+
 import {
     animationPhoto,
     animationBoutons,

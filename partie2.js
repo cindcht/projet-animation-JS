@@ -1,6 +1,5 @@
-// PARTIE 2 
-
-import { animate } from "https://cdn.jsdelivr.net/npm/motion@latest/+esm";
+// PARTIE 2
+import { animate, inView, scroll } from "https://cdn.jsdelivr.net/npm/motion@latest/+esm";
 
 export function creerCercle() {
 
@@ -59,7 +58,7 @@ export function animerTableau(tableauMangas) {
 
     function animer() {
 
-        posX = lerp(posX, cibleX, 0.1);
+        posX = lerp(posX, cibleX, 0.02);
 
         tableauMangas.style.transform = `translateX(${posX}px)`;
 
@@ -72,3 +71,62 @@ export function animerTableau(tableauMangas) {
 
     animer();
 }
+
+// Animation du bouton "Afficher tout" inView
+
+const images = document.querySelectorAll("img");
+
+images.forEach((pic) => {
+
+    // image au début
+    pic.style.transform = "scale(0.1) rotate(-35deg)";
+    pic.style.filter = "blur(50px)";
+
+    inView(pic, () => {
+
+        animate(pic, {
+            opacity: [0, 1],
+            scale: [0.1, 1.2, 1],
+            filter: ["blur(50px)", "blur(0px)"],
+
+        }, {
+            duration: 1.5,
+            ease: "ease-out"
+        });
+
+    }, {
+        amount: 0
+    });
+
+});
+
+//animtion scroll barre
+
+const barreScroll = document.createElement("div");
+
+Object.assign(barreScroll.style, {
+    position: "fixed",
+    top: "0",
+    left: "0",
+    width: "100%",
+    height: "6px",
+    background: "#d097f3",
+    boxShadow: "0 0 15px #ca35eb",
+    zIndex: "999999",
+    transformOrigin: "left",
+    pointerEvents: "none"
+});
+
+document.body.appendChild(barreScroll);
+
+scroll(
+    animate(barreScroll, {
+        scaleX: [0, 1]
+    }),
+    {
+        offset: ["start start", "end end"]
+    }
+);
+
+
+
